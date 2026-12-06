@@ -1,0 +1,50 @@
+\section{Qualitative Cases}
+\label{app:cases}
+The crop labels in the overlays indicate dispatch slot and zero-based grid location. The cases below were selected to expose different mechanisms in the scheduler.
+
+\subsection{Handbag and umbrella: conditional selection changes the batch}
+\begin{figure}[H]
+\centering\includegraphics[width=.83\linewidth]{figures/handbag.jpg}
+\caption{V$^{*}$Bench \#144. The primary and the conditional backup inspect the umbrella and the handbag in one dispatch.}
+\label{fig:handbag}
+\end{figure}
+The question asks whether the green handbag is left or right of the blue umbrella. In the two-worker trace, the primary \ord{r3c4} reports the umbrella around global $x=1486$. The ordinary coverage allocation selects \ord{r3c3} as its second crop and the merged batch returns \emph{right} from a misleading occurrence. Under conditional forecasting, the candidate \ord{r3c1} has next-use weight 0.445, compared with 0.100 for \ord{r3c3}. The conditional backup reports the handbag at $x=645$. After applying the primary, the updated sequential selector requests that backup, yielding the correct grounded answer \emph{left}. Sequential takes two crop calls in two dispatches, and conditional takes the same calls in one.
+
+\clearpage
+\subsection{Dog and bicycle: a three-step search in one dispatch}
+\begin{figure}[H]
+\centering\includegraphics[width=.83\linewidth]{figures/dog.jpg}
+\caption{V$^{*}$Bench \#138 with four eager workers. Slot 3's reply was never committed. Slot 4 supplied the bicycle after the sequential search passed through the miss in slot 2.}
+\label{fig:dog}
+\end{figure}
+The question asks whether the dog is left or right of the bicycle. In the sequential run, \ord{r4c2} locates the dog, \ord{r3c3} misses the bicycle, and \ord{r3c0} locates the bicycle. Four-worker eager conditional EGVA launches all three crops plus \ord{r4c0} together. Forecast marginal gains of the backups in dispatch order are 0.534, 0.077, and 0.051. Under a cutoff of 0.25 only the first of these backups qualifies in that dispatch. After the responses return, the controller commits the dog at $x=873$, follows the miss in \ord{r3c3}, and accepts the bicycle at $x=248$. The correct grounded answer is \emph{right}. Three sequential calls take three dispatches. Four eager calls take one dispatch with one unused reply.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Slot & Crop & Inspector result & Commit order\\
+\midrule
+1 & \ord{r4c2} & Dog located & 1\\
+2 & \ord{r3c3} & Both targets absent & 2\\
+3 & \ord{r4c0} & Both targets absent & Unused\\
+4 & \ord{r3c0} & Bicycle located & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\subsection{City gate: every conservative slot qualifies}
+\begin{figure}[H]
+\centering\includegraphics[width=.83\linewidth]{figures/gate.jpg}
+\caption{Existing V$^{*}$Bench photograph \#123 with an authored five-object order question. The plotted crops are the five reservations in the first conservative batch.}
+\label{fig:gate}
+\end{figure}
+The task orders the purple umbrella, yellow-hat person, white police car, orange luggage, and parked motorcycles by horizontal position. On this photograph the original two-object question activates only two workers at the same cutoff. The five-object question starts with \ord{r5c5} and reserves \ord{r5c1}, \ord{r5c3}, \ord{r4c0}, and \ord{r5c4}. Their marginal gains in selection order are 0.813, 0.475, 0.400, and 0.257. All four backups clear 0.25. Both methods return the correct order in five calls. Sequential requires five dispatches and conditional uses one. Two reported point locations miss their manually marked centers under the study tolerance, so the answer is order-correct with incomplete grounding. The outcome illustrates increased use of the parallel slots and the difference between answer accuracy and localization fidelity.
+
+\clearpage
+\section{Controlled Forecasts and Mathematical Audit}
+\label{app:stress}
+All three controlled settings use three backup slots, one buffered crop $F$, and per-reservation cost 0.25. In the unilateral replacement case, paths $[B]$, $[C]$, and $[D,C,E,F]$ have weights 0.40, 0.32, and 0.28. Greedy reserves $B,C,D$, scoring $0.40+0.32+2(0.28)-0.75=0.53$. Replacing $B$ with $E$ gives $0.32+4(0.28)-0.75=0.69$. In the pair case, path $[B,C,F]$ has weight 0.20 and the empty path has weight 0.80. $B$ alone scores $-0.05$, while the pair scores $3(0.20)-0.50=0.10$. In the triple case, replace the nonempty path by $[B,C,D,F]$. Every pair is below zero, whereas the triple scores $4(0.20)-0.75=0.05$. These cases show why the forecast objective need not have diminishing returns.
+
+The mathematical checks distinguish a player, its candidate actions and feasibility constraints, its current information, its payoff, and its revision rule. The primary has a singleton stage action in the anchored game and all strategic backup payoffs use the same idle baseline construction. Feasible action comparisons preserve collision and launch-budget constraints. The BLLL proposal kernel is fixed within each stage and symmetric before logistic acceptance. The exact-potential, finite-improvement, and Gibbs results apply to that stage. The sequential-prefix statement additionally assumes identical per-crop replies and independent scheduling of the commitment rule.

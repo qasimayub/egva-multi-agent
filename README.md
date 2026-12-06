@@ -194,3 +194,69 @@ Compare dispatch counts under full overlap and track each actual batch
 width alongside the configured maximum.
 The spatial cross-check uses the 12 left/right questions from the
 unscreened holdout, under the same six-crop cap.
+
+### Decentralized conditional reservations
+
+The optional `decentralized_br` and `decentralized_blll` policies share the
+conditional forecast with the existing planner. The sequential primary,
+CLIP scores, call budget, and result buffer use the existing dispatch loop.
+The default methods are unchanged.
+
+```sh
+python adaptive_parallel.py --split clip_screened --workers 5 --minimum-use .25 \
+  --methods conditional_batch conditional_individual conditional_exhaustive \
+            conditional_blll decentralized_br decentralized_blll \
+  --coordination-audit --output results/peer_pilot.json
+```
+
+A backup owns its reservation. During its token turn, it uses the shared
+forecast and its local occupancy view to compare actions. Only the token
+holder can change a reservation. Crop leases are sharded across peers and
+enforced separately from an agent's cached view. The controller dispatches
+the reported batch and commits results in the ordinary sequential order.
+Messages are delivered reliably between actors in one process. The code
+does not model transport delays or peer failures.
+
+The default dependency mode computes a candidate's marginal gain only on
+paths containing that candidate. It subscribes to occupancy changes only for
+crops that it needs to look up. The token carries a bit per shard indicating
+whether that shard has any occupied crop. An empty shard needs no lookup.
+Unsubscribed crops in nonempty shards are read from their owner when needed.
+Use `--peer-communication broadcast` to deliver reservation changes to all
+peers under the same token and lease protocol.
+
+Best response starts from idle and switches only on a strict improvement.
+BLLL uses a greedy warm start selected by the peers, 256 proposals at inverse
+temperature 12 by default, and the best assignment visited. At an improvement,
+the token asks each peer to save its own reservation for dispatch. The proposal
+pool is frozen. A sampled duplicate is rejected to preserve symmetry. The
+peer variants make no request to an exhaustive optimizer. The optional
+`--coordination-audit` scores the exact optimum after the plan is selected.
+
+### Offline coordination evaluation
+
+The replay input contains the saved CLIP scores and decoded Qwen replies for
+the matched 68-question comparison. It includes the five authored ordering
+questions and runs with no model, image files, or network access.
+
+```sh
+python -m unittest -v test_decentralized_reservations.py
+python evaluate_decentralized.py --output results/decentralized_coordination.json
+```
+
+The evaluation compares greedy, centralized individual responses, exhaustive
+allocation, centralized BLLL, and both peer policies under dependency and
+broadcast communication. It includes the controlled complementarity examples
+and synthetic runs from 2 to 32 workers with paths of length 1, 3, and 6.
+The scaling cases hold 12 candidate crops fixed to keep exact comparison
+tractable. They do not use the six-call replay cap. Grounding on the 63
+standard questions uses the original annotated boxes. The five authored
+ordering questions use a separate center-based proxy.
+
+Message counts include token transfers, lease requests and acknowledgements,
+occupancy requests and replies, reservation announcements, and BLLL
+checkpoints. Direct operations on the actor's own shard are local. Changes
+from idle count as action revisions. CPU coordination time includes setting
+up the reservation game and deciding a batch. Planning time also includes
+forecasting. Both exclude model calls, dispatch, communication delay, and the
+optional post-hoc exhaustive audit.

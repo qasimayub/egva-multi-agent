@@ -1,0 +1,229 @@
+\documentclass[12pt,draftcls,onecolumn]{IEEEtran}
+\usepackage{amsmath,amssymb,amsthm,bm}
+\usepackage{graphicx,booktabs}
+\usepackage{algorithm,algpseudocode}
+\usepackage{microtype,needspace}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+ pdftitle={Evidence-Guided Visual Allocation with Conditional Parallel Crop Reservations},
+ pdfauthor={Muhammad Qasim Ayub, Muhammad Usman, AbdurRehman Virk},
+ pdfsubject={First draft of the EGVA final paper}
+}
+\newtheorem{proposition}{Proposition}
+\newcommand{\crops}{\mathcal{R}}
+\newcommand{\evidence}{\mathcal{E}}
+\newcommand{\idle}{\bot}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\expect}{\mathbb{E}}
+\newcommand{\ind}{\mathbb{1}}
+\newcommand{\phic}{\Phi_s^{\mathrm{cond}}}
+\newcommand{\ord}[1]{\texttt{#1}}
+\raggedbottom
+
+\title{Evidence-Guided Visual Allocation with Conditional Parallel Crop Reservations}
+\author{Muhammad Qasim Ayub (27100168), Muhammad Usman (27100046),\\
+AbdurRehman Virk (29100386)\\[2pt]
+Department of Computer Science, Lahore University of Management Sciences\\
+EE567/CS6315: Multi-Agent Systems \;|\; Instructor: Dr. Hassan Jaleel}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+High-resolution visual questions can depend on small objects in distant regions. A vision-language model (VLM) can inspect these regions at higher resolution, but every crop call consumes a budget. We extend Evidence-Guided Visual Allocation (EGVA) with a conditional objective that rewards backup crops when they make future sequential decisions executable from a buffer. A fixed primary follows the sequential policy, and the backups receive marginal contribution utilities in an exact potential game at each dispatch. The controller accepts observations in sequential order even when inspections launch together. In a matched replay of 68 image--question pairs, all policies answered 45 correctly. A backup cutoff of 0.10 used 225 calls and 129 dispatches, compared with 201 calls and 201 dispatches for sequential EGVA and 362 calls and 90 dispatches for eager conditional EGVA. A cutoff of 0.25 used 205 calls in 157 dispatches. Unilateral, pairwise, exhaustive, and binary log-linear reservation updates tied greedy on the pooled replay. Controlled forecasts demonstrate when larger moves and stochastic exploration recover higher-value reservations.
+\end{abstract}
+
+\begin{IEEEkeywords}
+potential games, marginal contribution utility, visual question answering, speculative inference, binary log-linear learning
+\end{IEEEkeywords}
+
+\section{Introduction}
+A full image can be too large for a VLM to resolve the details in a question. Cropping improves local visibility and creates a scheduling problem. A sequential search waits for each observation before choosing its next crop. A parallel batch can launch several calls at once, but a mistaken early observation can change the answer, and extra crops may consume the budget before the evidence is complete.
+
+The original EGVA proposal \cite{proposal} models each allocation round as an exact potential game with coverage reward and inspection cost. Its synthetic setup used hidden evidence locations, noisy scores, and perfect inspection outcomes. Bounded spatial feedback at $\delta=0.10$ raised mixed-condition evidence completion from 55.8\% to 60.5\%, while the unrelated condition fell from 42.0\% to 38.5\%. This motivates testing the allocation and feedback assumptions with actual VLM replies. Conditional EGVA gives the primary crop to the sequential policy and assigns backup workers to forecast follow-ups. The controller commits their replies in sequential decision order. We study whether this scheme reduces dispatches at the observed answer accuracy, how the backup cutoff affects the tradeoff, and when unilateral, pairwise, or stochastic coordination improves the reservation objective.
+
+\section{Related Work}
+Wu and Xie introduced guided visual search and V$^{*}$Bench to examine access to small details in high-resolution images \cite{vstar}. We use selected V$^{*}$Bench images with held-fixed evidence descriptions and crop inspections. CLIP supplies text--crop similarities \cite{clip}, and Qwen3-VL supplies structured crop observations \cite{qwen}. Exact potential games align unilateral payoff changes with a scalar objective \cite{monderer}. Binary log-linear learning compares a current action with a sampled alternative and can accept an unfavorable move during exploration \cite{marden}. Our game is a frozen reservation stage followed by a VLM dispatch. The state changes when an observation enters the search history.
+
+\section{Problem Setup and Observation Model}
+\label{sec:setup}
+For image--question pair $(x,q)$, let $\crops=\{r_1,\ldots,r_M\}$ be the crop set and $\evidence=\{e_1,\ldots,e_K\}$ the evidence requirements. The requirements are supplied with the question. A color question identifies one object. A left/right question supplies two referents. A five-object ordering question needs a localized sighting for each referent. The answer key and evaluation regions are hidden from the allocation policy. An \emph{agent} is a possible VLM inspection slot. A \emph{crop call} is one launched inspection. A \emph{dispatch} is a nonempty batch of calls eligible to execute concurrently. At most $N$ slots can launch per dispatch, within a total call budget $B$ per question.
+
+Use $s=(H,V,F,K_s,L)$ for the search state. $H$ is the ordered history of committed observations, $V$ is the set of committed crop IDs, $F$ maps launched but uncommitted crop IDs to replies, $K_s$ is the set of unresolved evidence indices, and $L$ is the remaining launch budget. The sequential selector considers $A_s=\crops\setminus V$, including buffered crops. New reservations exclude buffered IDs. The experiment uses a $6\times6$ grid with 25\% overlap along each axis. For dimension $D$ the unrounded crop extent is $D/(6-5\cdot0.25)$ and the stride is $0.75$ times that extent.
+
+\subsection{Crop observations and answer synthesis}
+The inspector receives $q$, the evidence labels, one crop, its zero-based row and column, and full-image bounds. It returns present, absent, or uncertain per item, with an optional point in local coordinates $[0,1000]^2$ and a permitted color value when requested. A crop with top-left $(l,t)$, width $w$, and height $h$ maps $(u,v)$ to $(l+w u/1000,t+h v/1000)$. Malformed item statuses are treated as uncertain.
+
+A color answer requires a consistent supported choice. For left/right, a localized sighting in crop $r$ gives a horizontal interval around the point with half-width $\max(4,0.04w_r)$, clipped to the crop. A sighting with no point contributes the crop interval. A pair supports left when the first interval ends before the second begins and supports right under the reverse inequality. The controller emits an answer when exactly one relation is supported. If both referents are reported but the relation is still ambiguous, both remain open. For two distinct referents reported at the same point in one crop, the validator marks them uncertain unless one relative-to-peak CLIP score exceeds twice the other, in which case it retains the stronger sighting. The five-object prototype sorts the first nonduplicate localized observations by global horizontal coordinate and abstains if any target is missing.
+
+\subsection{Routing and score updates}
+Let $z_{rk}$ be the cosine similarity of normalized CLIP embeddings for crop $r$ and the caption \emph{a photo of $e_k$}. Normalize across the full grid at temperature $T=0.05$:
+\begin{equation}
+ p^0_{rk}=\frac{\exp(z_{rk}/T)}{\sum_{j\in\crops}\exp(z_{jk}/T)} .
+ \label{eq:clip}
+\end{equation}
+The main method uses fixed priors with a state-dependent mask and renormalization. For $r\in A_s$ and $k\in K_s$, the proposal's bounded update and a tested soft-miss extension are
+\begin{align}
+ m_{s,rk} &=
+ \max\!\left\{0.35,\prod_{v\in V:\, o_{vk}=\mathrm{absent}}
+ \left(1-\eta\frac{|r\cap v|}{|r|}\right)\right\}, \label{eq:miss}\\
+ g_{s,rk} &= \frac{p^0_{rk}m_{s,rk}}{\sum_{j\in A_s}p^0_{jk}m_{s,jk}}, \qquad
+ b_{s,rk} = \min\{1,g_{s,rk}+\delta J_{s,rk}\}.
+ \label{eq:belief}
+\end{align}
+$J_{s,rk}$ indicates whether $r$ is a four-connected neighbor of a committed crop that reported the other referent of a two-object spatial question. The pooled run sets $\eta=\delta=0$. The bounded-feedback control used $\delta=0.10$, and the soft-miss control used $\eta=0.50$. An uncertain reply has no soft-miss penalty. A committed miss removes the inspected crop from subsequent selection and leaves the evidence open. Overlapping crops can remain eligible. The pooled update uses shared committed history. A private-feedback control uses each worker's own sighting history for $J$, with the unresolved mask and reservations shared. These scores are routing heuristics. Their use does not require a calibrated VLM observation likelihood.
+
+\section{Allocation Games}
+\subsection{Ordinary EGVA}
+\label{sec:ordinary}
+For a frozen state, let $S(\bm a)$ contain the distinct crops selected by active workers and $w_k=1/|K_s|$ be the weight of each open item. The original proposal's coverage objective is
+\begin{equation}
+ \Phi^{\mathrm{cov}}_s(\bm a)=
+ \sum_{k\in K_s}w_k\left[1-\prod_{r\in S(\bm a)}(1-b_{s,rk})\right]
+ -\lambda|S(\bm a)|,\quad \lambda=0.015\cdot16/M.
+ \label{eq:cov}
+\end{equation}
+Player $i$ receives its \emph{marginal contribution utility} (MCU),
+$u^{\mathrm{cov}}_{s,i}(\bm a)=\Phi^{\mathrm{cov}}_s(\bm a)-\Phi^{\mathrm{cov}}_s(\idle,\bm a_{-i})$,
+where $\idle$ is the idle action. For an eligible crop $r$ given other reservations $S_{-i}$, this is
+\begin{equation}
+ u^{\mathrm{cov}}_{s,i}(r,\bm a_{-i})=
+ \sum_{k\in K_s}w_k b_{s,rk}\prod_{v\in S_{-i}}(1-b_{s,vk})-\lambda .
+\end{equation}
+Idle earns zero. The residual product discounts redundant evidence. Under heterogeneous frozen matrices, the common-potential version uses the reserving worker's score in each factor. The private one-pass control instead evaluates others' reservations with its own matrix.
+
+\subsection{Sequential primary and conditional forecasts}
+\label{sec:forecast}
+Define the current search score
+\begin{equation}
+ G_s(r)=|K_s|^{-1}\sum_{k\in K_s}b_{s,rk}-\lambda .
+ \label{eq:primary}
+\end{equation}
+The sequential policy selects $p_s=\argmax_{r\in A_s}G_s(r)$ if evidence remains open and the maximum is positive. Ties use ascending crop ID. If $p_s$ is buffered, its reply is committed before another dispatch is considered.
+
+For planning, define a hit weight for item $k$ in a simulated crop $r$:
+\begin{equation}
+ h_{rk}=0.9\,\frac{p^0_{rk}}{\max_{j\in\crops}p^0_{jk}} .
+ \label{eq:hit}
+\end{equation}
+The peak is over the original grid. For a simulated state, enumerate binary hit vectors $z\in\{0,1\}^{K_s}$ with weights $\prod_k h_{rk}^{z_k}(1-h_{rk})^{1-z_k}$. Remove simulated hits from the open set and the simulated crop from the available set, then apply the sequential selector again. Complete continuation paths $\pi_\omega$ exclude the primary. Their weights $w_\omega$ multiply the step weights, and duplicate paths are merged by summation. The horizon is $\min(|A_s|-1,m+|\operatorname{dom}F|)$ with $m=\min(N-1,L-1)$. Paths can end earlier when the simulated selector stops. The older two-slot experiments used one-step continuations. This forecast ignores the full distribution of VLM coordinates and conflicts. Real commitment uses the observation model in Section~\ref{sec:setup}.
+
+\subsection{Conditional potential and utility of each worker}
+The controller and players share $s$ and the frozen forecast before choosing reservations. They do not see any reply from that dispatch during planning. At a dispatched stage, $F_s=\operatorname{dom}F$ and $C_s=A_s\setminus(F_s\cup\{p_s\})$. The primary has action set $\{p_s\}$ and constant stage payoff $u_{s,0}=G_s(p_s)$. Its crop is fixed by the sequential policy during planning. Each of the $m$ eligible backup players chooses a crop in $C_s$ or $\idle$. Additional workers are idle-only with payoff zero. A joint profile is feasible when its active backup crops are distinct and $1+|S(\bm a)|\le L$, with $S$ denoting backup crops only. For path $\pi=(r_1,\ldots,r_h)$ and ready crops $U$, the usable prefix length is
+\begin{equation}
+ \ell(\pi,U)=\sum_{j=1}^{h}\prod_{k=1}^{j}\ind\{r_k\in U\}.
+ \label{eq:prefix}
+\end{equation}
+The conditional potential and backup MCU are
+\begin{align}
+ \phic(\bm a)&=\sum_{\omega}w_\omega
+ [\ell(\pi_\omega,F_s\cup S(\bm a))-\ell(\pi_\omega,F_s)]
+ -\tau|S(\bm a)|, \label{eq:potential}\\
+ u_{s,i}(\bm a)&=\phic(\bm a)-\phic(\idle,\bm a_{-i}).
+ \label{eq:mcu}
+\end{align}
+The primary uses one call but its cost is constant within the backup game. Subtracting the buffer-only prefix gives the empty reservation value zero. Each backup earns the increase in expected usable prefix with other reservations fixed, minus its cost $\tau$. For a path $B,C$ with weight 0.20, reserving $B$ gains 0.40 expected steps if $C$ is already buffered. Without $C$, the same branch contributes 0.20.
+
+\begin{proposition}
+Conditional EGVA is an exact potential game on feasible unilateral deviations at a frozen stage. Strict unilateral responses terminate at a feasible pure Nash equilibrium. Strict increases in the same potential by unilateral or pair moves terminate at a profile stable to both types of move.
+\end{proposition}
+\begin{proof}
+In a unilateral change, the same idle baseline in \eqref{eq:mcu} cancels, yielding $\Delta u_{s,i}=\Delta\phic$. Dropping a reservation leaves the profile feasible. Singleton action sets have no feasible changes. For a pair $J$, define the joint payoff $\phic(\bm a)-\phic(\idle_J,\bm a_{-J})$. The same cancellation gives its change under feasible joint moves. Every strict improvement increases a finite-stage potential, so the process must terminate with no allowed improvement.
+\end{proof}
+The conditional prefix value can have complementarities. A crop near the start of a path can unlock a later crop, raising the later crop's marginal value. This allows equilibria below the forecast maximum. With two backup slots, a pair search covers the whole backup set. With more than two slots, it is a local search.
+
+\subsection{Reservation algorithms and binary log-linear learning}
+Greedy makes one pass of marginal additions. At $\tau=0$ it adds a crop only for a positive gain. At $\tau>0$ the implementation accepts raw gain at least $\tau$, including an exact tie with idle. Individual EGVA revisits the greedy profile with strict unilateral best responses. Let $\mathcal{F}_s(\bm a_{-i})$ be the set of feasible crop and idle actions for slot $i$ with the other slots fixed. Its revision is a maximizer of
+\begin{equation}
+ a_i'\in\argmax_{r\in\mathcal{F}_s(\bm a_{-i})}u_{s,i}(r,\bm a_{-i}),
+\end{equation}
+and replaces $a_i$ only for a strict utility increase. Pairwise EGVA also allows strict joint revisions by two backups. Centralized EGVA enumerates feasible backup sets including idle and retains the greedy choice on a tie. A crop outside every reachable prefix cannot improve the team objective at nonnegative cost, so the enumerator can omit it. None of these search steps uses an extra VLM call.
+
+BLLL \cite{marden} compares a worker's current reservation $r$ with a sampled proposed reservation $r'$. For each move draw a random slot and a uniform candidate from a fixed stage-specific pool including idle, rejecting infeasible profiles as self-loops. Given a feasible proposal $\bm a'=(r',\bm a_{-i})$,
+\begin{equation}
+ \begin{aligned}
+ P_{\mathrm{accept}}(\bm a,\bm a')
+ &=\frac{\exp(\beta u_{s,i}(\bm a'))}
+ {\exp(\beta u_{s,i}(\bm a))+\exp(\beta u_{s,i}(\bm a'))}\\
+ &=\frac{1}{1+\exp[-\beta(\phic(\bm a')-\phic(\bm a))]}.
+ \end{aligned}
+ \label{eq:blll}
+\end{equation}
+The current-versus-next comparison concerns reservation actions. Their potential includes the forecast dependencies between successive crops through \eqref{eq:prefix}. A paired version draws two coordinates, proposes both replacements, and compares their joint contribution. On a frozen stage, symmetric proposal probabilities give a forward-to-reverse acceptance ratio of $\exp[\beta(\phic(\bm a')-\phic(\bm a))]$. Thus the chain satisfies detailed balance with stationary mass proportional to $\exp(\beta\phic)$. Idle and re-addition connect feasible profiles, and self-proposals make the chain aperiodic. The block proposal can retain one coordinate, so single-coordinate transitions remain possible. The paper tests greedy-warm starts with 256 proposals at $\beta=12$ and dispatches the best visited assignment, keeping the incumbent on ties. The stationary mass concentrates on stage maximizers as $\beta\to\infty$. These statements describe the fixed-stage chain. They provide no finite-run guarantee.
+
+\subsection{Dispatch, commitment, and stopping}
+The controller launches the assigned primary and backups together, charges each call, and adds all replies to the buffer. It commits the crop the sequential selector requests, moves that ID from $F$ to $V$, appends the observation to $H$, and recomputes evidence and answer state. Repeat until the question is answered, the selector stops, or the next requested crop is unbuffered and the budget is exhausted. At zero remaining budget, a buffered reply can still be accepted.
+
+\begin{algorithm}[t]
+\caption{Conditional EGVA with a fixed sequential primary}
+\begin{algorithmic}[1]
+\State Initialize $H,V,F$ empty and $L\gets B$
+\While{the answer is unresolved}
+  \State Compute $K_s$, routing scores, and sequential primary $p_s$
+  \If{no crop has a positive sequential score} \State \textbf{break} \EndIf
+  \If{$p_s\notin\operatorname{dom}F$}
+    \If{$L=0$} \State \textbf{break} \EndIf
+    \State Freeze state and forecasts, then solve the backup game for $S$
+    \State Dispatch $\{p_s\}\cup S$, add returned replies to $F$
+    \State $L\gets L-(1+|S|)$
+  \EndIf
+  \State Commit only $F[p_s]$ to $H$, add $p_s$ to $V$, and delete it from $F$
+  \State Apply evidence validation and answer fusion
+\EndWhile
+\State \Return the supported answer or abstain
+\end{algorithmic}
+\end{algorithm}
+
+\begin{proposition}
+With the same per-crop replies, deterministic tie-breaking, and the same selector and evidence updates, the conditional committed sequence is a prefix of the sequential sequence.
+\end{proposition}
+\begin{proof}
+Both controllers start with the same history. If their committed histories agree through step $j$, they choose the same next crop. The conditional controller either finds the reply in its buffer, launches the required crop, or stops because the budget is exhausted. If it commits the reply, equality of histories extends to step $j+1$. Speculative calls can spend the budget early and shorten the prefix.
+\end{proof}
+
+\emph{Strategic primary control.}
+A different game lets the primary choose the current crop $p$ jointly with the backup set $S$. One tested objective was
+\begin{equation}
+ \Phi^{\mathrm{joint}}_s(p,S)=
+ \alpha G_s(p)+\expect_{\pi\mid s,p}[\ell(\pi,F_s\cup S)]-\tau|S|.
+ \label{eq:joint}
+\end{equation}
+Every slot can use the MCU of this common function. For a primary idle counterfactual, set the primary and continuation rewards to zero and charge any backup reservations. The same difference proof applies. The controller commits the chosen primary before resuming sequential selection, so the prefix guarantee relative to the original selector no longer follows. An exploratory replay at $\alpha=1$ reduced grounding from 7/7 to 6/7 on the pilot and from 21/32 to 20/32 for four eager workers on screened images. The expected-prefix term can reward a weaker primary that leaves more work for its backups. We use the anchored game for the main comparison.
+
+\section{Experimental Protocol}
+The primary comparison uses \textbf{68 image--question pairs}: seven development questions, 24 visually checked unscreened holdout questions, 32 CLIP-screened questions, and five author-written five-object ordering questions on photos already present in the other groups. The last five are distinct questions on reused photos. For the screened component, each annotated target has a crop in its CLIP top four that contains its box, and the six crops with highest summed CLIP score together cover all targets. The unscreened set retains questions with weak routing scores. Pooled accuracy weights each question equally. It describes this mixed study set with development cases and overlapping photos.
+
+The matched comparison has budget $B=6$ and up to five workers for the parallel policies. All policies use the same six-by-six grid, CLIP ViT-B/32, and Qwen3-VL-2B-Instruct. Crops are resized to at most 640 pixels on the long edge. The two standard question types use a 160-token inspection cap and five-target orders use 384 tokens. Identical crop queries share Qwen replies across methods. We queried the pinned local model for 18 missing standard-task crop replies to finish the pooled comparison. The recorded results are logical dispatches and charged calls.
+
+Exact-answer accuracy is the fraction of questions with the correct color, relation, or full order, with abstention counted as incorrect. This is the common metric in the pooled table. Standard-task groundings require those answers to be supported by correct annotated locations. The custom five-target ordering questions use manually marked centers in their qualitative assessment. Projected time uses four seconds per dispatch, fully overlapping requests within that batch and excluding routing, scheduling, and model load. We also reproduce the four-worker cutoff sweep on the 44 shared screened and spatial holdout questions. This is a pooled ablation on a fixed subset with the same six-call budget.
+
+\Needspace{.43\textheight}
+\section{Results}
+\input{result_tables}
+
+\section{Discussion and Limitations}
+The exact-potential property aligns incentives with expected usable search depth under the forecast. CLIP hit weights remain heuristic. The real traces leave little scope for additional optimization because greedy already maximizes the forecast at the tested states. The controlled forecasts show the conditions under which more expressive moves matter. At the image level, accuracy stays limited by routing and localization, including wrong localizations on crops that visibly contain the intended evidence.
+
+A higher cutoff saves crop work by leaving some slots idle. That can add dispatches when the next backup becomes necessary. Candidate quality differs across the pooled components, and the authored questions probe wider evidence sets. The replay measures charged calls and projected dispatch latency. The shared-state model assumes supplied evidence requirements and deterministic tie-breaking, and the prefix result assumes identical replies for identical crop queries. Automatic evidence extraction, learned completion estimates, and concurrent hardware measurement remain open.
+
+\section{Conclusion}
+Conditional EGVA coordinates backup reservations through an exact potential game and retains a fixed sequential primary. In the pooled runs, conditional dispatching lowered projected latency at the same observed exact-answer accuracy, with the backup cutoff changing how much work ran speculatively. Exact enumeration and stronger response dynamics found the same reservation batches as greedy on the real replay. The controlled cases show where individual revision, pair coordination, and binary log-linear exploration can improve the forecast objective.
+
+\begin{thebibliography}{9}
+\bibitem{proposal}
+M. Q. Ayub, M. Usman, and A. Virk, \emph{Evidence-Guided Visual Allocation: A Potential-Game Framework for Multi-Agent Vision-Language Models}, EE567/CS6315 progress report, Lahore University of Management Sciences, Nov. 2026.
+\bibitem{vstar}
+P. Wu and S. Xie, \emph{V$^{*}$: Guided visual search as a core mechanism in multimodal LLMs}, in Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit., 2024, pp. 13084--13094. \href{https://arxiv.org/abs/2312.14135}{arXiv:2312.14135}.
+\bibitem{clip}
+A. Radford \emph{et al.}, \emph{Learning transferable visual models from natural language supervision}, in Proc. Int. Conf. Mach. Learn., PMLR 139, 2021, pp. 8748--8763. \href{https://proceedings.mlr.press/v139/radford21a.html}{Proceedings}.
+\bibitem{qwen}
+S. Bai \emph{et al.}, \emph{Qwen3-VL technical report}, 2025. \href{https://arxiv.org/abs/2511.21631}{arXiv:2511.21631}.
+\bibitem{monderer}
+D. Monderer and L. S. Shapley, \emph{Potential games}, Games Econ. Behav., vol. 14, no. 1, pp. 124--143, 1996. \href{https://doi.org/10.1006/game.1996.0044}{doi:10.1006/game.1996.0044}.
+\bibitem{marden}
+J. R. Marden and J. S. Shamma, \emph{Revisiting log-linear learning: Asynchrony, completeness and payoff-based implementation}, Games Econ. Behav., vol. 75, no. 2, pp. 788--808, 2012. \href{https://doi.org/10.1016/j.geb.2012.03.006}{doi:10.1016/j.geb.2012.03.006}.
+\end{thebibliography}
+
+\clearpage
+\appendices
+\input{case_studies}
+\end{document}

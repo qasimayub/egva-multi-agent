@@ -88,7 +88,6 @@ class Peer:
         self.learned = set()
         self.leases = {}
         self.subscribers = defaultdict(set)
-        self.requests = 0
         self.revisions = 0
         self.proposals = 0
 
@@ -129,7 +128,6 @@ class Peer:
         if self.network.communication == "dependency" and crop not in self.view:
             if not self.network.shard_may_hold_reservations(shard):
                 return None
-            self.requests += 1
             owner = self.network.send(self.id, shard, "subscribe", crop, reply=True)
             self.receive(self.id, "reservation", crop, owner)
         return self.view.get(crop)
@@ -153,7 +151,8 @@ class Peer:
         self.revisions += 1
 
     def best_response(self, initialize=False):
-        best, best_utility = self.current, self.utility(self.current)
+        incumbent = self.utility(self.current)
+        best, best_utility = self.current, incumbent
         if not initialize and best_utility < -TOLERANCE:
             best, best_utility = None, 0.0
         for crop in self.game.candidates:
@@ -167,9 +166,8 @@ class Peer:
                 improves = utility > best_utility + TOLERANCE
             if improves and self.owner(crop) is None:
                 best, best_utility = crop, utility
-        delta = best_utility - self.utility(self.current)
         self.switch(best)
-        return delta
+        return best_utility - incumbent
 
     def blll(self, beta):
         self.proposals += 1
@@ -317,6 +315,8 @@ def coordinate(paths, buffered, slots, cutoff, method, *, communication="depende
         raise ValueError(f"Unknown reservation method: {method!r}")
     if communication not in ("dependency", "broadcast"):
         raise ValueError(f"Unknown communication mode: {communication!r}")
+    if slots < 0 or proposals < 0 or not 0 <= beta < float("inf"):
+        raise ValueError("Slots, proposal count, and inverse temperature must be finite and nonnegative.")
     start = perf_counter()
     game = PrefixGame(paths, buffered, slots, cutoff)
     if slots <= 0:

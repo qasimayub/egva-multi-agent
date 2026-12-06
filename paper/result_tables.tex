@@ -1,0 +1,68 @@
+\subsection{Pooled answer accuracy and workload}
+\begin{table}[H]
+\caption{Matched replay across 68 questions. A dispatch contains up to five simultaneous crop calls. Estimated inference time is four seconds per dispatch.}
+\label{tab:pooled}
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Policy & Exact answer & Crop calls & Dispatches & Est. s\\
+\midrule
+Sequential EGVA & 45/68 & 201 & 201 & 804\\
+Conditional greedy, $\tau=0.25$ & 45/68 & 205 & 157 & 628\\
+Individual responses, $\tau=0.25$ & 45/68 & 205 & 157 & 628\\
+Pairwise responses, $\tau=0.25$ & 45/68 & 205 & 157 & 628\\
+Centralized optimum, $\tau=0.25$ & 45/68 & 205 & 157 & 628\\
+Binary log-linear, $\tau=0.25$ & 45/68 & 205 & 157 & 628\\
+Conditional greedy, $\tau=0.10$ & 45/68 & 225 & 129 & 516\\
+Conditional eager, $\tau=0$ & 45/68 & 362 & 90 & 360\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All policies returned the same per-question answers, including abstentions, and achieved 66.2\% pooled accuracy. Standard-task grounding was also equal at 31/63. At cutoff 0.25, greedy saved 44 dispatches with four additional calls versus sequential. At 0.10 it used 36\% fewer dispatches than sequential and 38\% fewer calls than eager. Eager achieved the lowest projected latency and charged the most crop calls. Individual, pairwise, centralized, and BLLL selected the same backup sets as greedy at $\tau=0.25$. In a broader audit of 649 archived rounds across two to five workers, greedy also reached the enumerated forecast maximum in every round under the same fixed primary. That audit includes 372 rounds in which at least two backups could be active.
+
+The legacy two-slot comparison is available for the 63 standard questions as an additional control. Ordinary batch EGVA answered 42/63 questions correctly in 222 crop calls and 111 dispatches. The two-slot conditional policy reached 44/63 in 176 crop calls and 146 dispatches. Sequential reached 44/63 in 172 crop calls and dispatches. The ordinary batch uses the coverage objective of Section~\ref{sec:ordinary} and accepts responses together. The conditional version uses the forecast utility and commits responses in policy order.
+
+\Needspace{.43\textheight}
+\subsection{Backup cutoff under a fixed four-worker cap}
+\begin{table}[H]
+\caption{Matched cutoff sweep on 44 pooled questions with up to four workers. Exact accuracy remains 32/44 at every cutoff. The boundary-tolerant row includes gains within $10^{-12}$ of 0.10.}
+\label{tab:cutoff}
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Cutoff $\tau$ & Exact answer & Crop calls & Dispatches & Est. s\\
+\midrule
+0.00 & 32/44 & 194 & 53 & 212\\
+0.10 (boundary-tolerant) & 32/44 & 138 & 68 & 272\\
+0.10 (literal comparison) & 32/44 & 122 & 73 & 292\\
+0.20 & 32/44 & 113 & 82 & 328\\
+0.25 & 32/44 & 107 & 86 & 344\\
+0.30 & 32/44 & 107 & 92 & 368\\
+0.40 & 32/44 & 106 & 99 & 396\\
+0.50 & 32/44 & 105 & 102 & 408\\
+0.75 & 32/44 & 105 & 105 & 420\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The four-worker sweep shows the workload consequence of increasing the penalty. Moving from eager to 0.25 saved 87 calls while adding 33 dispatches. The 0.75 cutoff matched the sequential work totals. At 0.10 many gains lie on the decision boundary because $1-0.9=0.10$ in exact arithmetic. Literal floating-point comparison can reject a gain represented just below 0.10. The boundary-tolerant replay reproduces the earlier comparison supplied for this study. The five-worker headline table uses the literal threshold throughout. Both comparisons retained 22/44 grounded answers across the standard subset.
+
+\Needspace{.31\textheight}
+\subsection{Controlled coordination and stochastic exploration}
+\begin{table}[H]
+\caption{Controlled forecasts with three backup slots and $\tau=0.25$. The first four results are final potential values. The last two columns count runs that visited an optimum out of 500 seeds.}
+\label{tab:stress}
+\centering\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Forecast & Greedy & Individual & Pairwise & Exact & BLLL-1 & BLLL-2\\
+\midrule
+Unilateral replacement & .53 & .69 & .69 & .69 & 500 & 500\\
+Pair complementarity & .00 & .00 & .10 & .10 & 500 & 500\\
+Three-way complementarity & .00 & .00 & .00 & .05 & 496 & 500\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+These are path distributions supplied directly to the optimizer. They evaluate forecast potential and exploration independently of visual answer accuracy. We numerically checked the marginal-utility and detailed-balance identities for all 3,354 feasible directed single and pair transitions in these games. BLLL-1 proposes one coordinate, and BLLL-2 proposes a pair and can leave one coordinate unchanged. By accepting some lower-potential intermediate states, both can reach the three-way optimum that strict pair improvement from idle misses. Appendix~\ref{app:stress} gives the concrete path distributions.
