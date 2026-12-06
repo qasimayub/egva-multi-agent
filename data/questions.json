@@ -1,0 +1,1190 @@
+[
+  {
+    "id": 23,
+    "split": "pilot",
+    "question": "What is the color of the pink-haired woman's handbag?",
+    "choices": [
+      "brown",
+      "white",
+      "red",
+      "pink"
+    ],
+    "evidence": [
+      "the handbag carried by the pink-haired woman"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_26968.jpg",
+    "image_file": "23-sa_26968.jpg",
+    "sha256": "723de17eeb7884abb114e0108fbf30e225f6f9d3aa01ee6d2ece32a3215fe768"
+  },
+  {
+    "id": 56,
+    "split": "pilot",
+    "question": "What is the color of the cyclist's box?",
+    "choices": [
+      "green",
+      "black",
+      "yellow",
+      "red"
+    ],
+    "evidence": [
+      "the box carried by the cyclist"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_25835.jpg",
+    "image_file": "56-sa_25835.jpg",
+    "sha256": "1cf1a784386776c6a815a0b6c912248cfec18efee34cceef7fd768db7efd2087"
+  },
+  {
+    "id": 97,
+    "split": "pilot",
+    "question": "What is the color of the umbrella?",
+    "choices": [
+      "red",
+      "blue",
+      "black",
+      "white"
+    ],
+    "evidence": [
+      "the umbrella"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_11290.jpg",
+    "image_file": "97-sa_11290.jpg",
+    "sha256": "baa3403902f49d4e7d89e839b08627399195b677c4aa7f911346aa58230e7df2"
+  },
+  {
+    "id": 120,
+    "split": "pilot",
+    "question": "Is the baby stroller on the left or right side of the person in orange?",
+    "choices": [
+      "left",
+      "right"
+    ],
+    "evidence": [
+      "the baby stroller",
+      "the person in orange"
+    ],
+    "kind": "horizontal",
+    "source_path": "relative_position/sa_79349.jpg",
+    "image_file": "120-sa_79349.jpg",
+    "sha256": "2cb74a937bece0386625242f491689376b3c727bb44d55bc5808291cc5183fc1",
+    "verification": [
+      {
+        "object": "stroller",
+        "color": null
+      },
+      {
+        "object": "person",
+        "color": "orange"
+      }
+    ]
+  },
+  {
+    "id": 144,
+    "split": "pilot",
+    "question": "Is the green handbag on the left or right side of the blue umbrella?",
+    "choices": [
+      "right",
+      "left"
+    ],
+    "evidence": [
+      "the green handbag",
+      "the blue umbrella"
+    ],
+    "kind": "horizontal",
+    "source_path": "relative_position/sa_6887.jpg",
+    "image_file": "144-sa_6887.jpg",
+    "sha256": "40682483372a90b0eb46e2dbe45f4e57a224b315b1a5d5b83ecaac82a73a99c7",
+    "verification": [
+      {
+        "object": "handbag",
+        "color": "green"
+      },
+      {
+        "object": "umbrella",
+        "color": "blue"
+      }
+    ]
+  },
+  {
+    "id": 123,
+    "split": "pilot",
+    "question": "Is the orange luggage on the left or right side of the purple umbrella?",
+    "choices": [
+      "left",
+      "right"
+    ],
+    "evidence": [
+      "the orange luggage",
+      "the purple umbrella"
+    ],
+    "kind": "horizontal",
+    "source_path": "relative_position/sa_5593.jpg",
+    "image_file": "123-sa_5593.jpg",
+    "sha256": "ef160def0cdca690bf981da2a35e860b5089d5bc3d365141e1b3e2390e524563",
+    "verification": [
+      {
+        "object": "luggage",
+        "color": "orange"
+      },
+      {
+        "object": "umbrella",
+        "color": "purple"
+      }
+    ]
+  },
+  {
+    "id": 188,
+    "split": "pilot",
+    "question": "Is the yellow umbrella on the left or right side of the pink umbrella?",
+    "choices": [
+      "left",
+      "right"
+    ],
+    "evidence": [
+      "the yellow umbrella",
+      "the pink umbrella"
+    ],
+    "kind": "horizontal",
+    "source_path": "relative_position/sa_40555.jpg",
+    "image_file": "188-sa_40555.jpg",
+    "sha256": "8b0a1a03b1c64eab314d698d290e672461d7baa69b62bb3ef6ed0b2f78f09ad5",
+    "verification": [
+      {
+        "object": "umbrella",
+        "color": "yellow"
+      },
+      {
+        "object": "umbrella",
+        "color": "pink"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "split": "dev",
+    "question": "What is the color of the man's helmet?",
+    "choices": [
+      "white",
+      "red",
+      "yellow",
+      "blue"
+    ],
+    "evidence": [
+      "the man's helmet"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_7428.jpg",
+    "image_file": "10-sa_7428.jpg",
+    "sha256": "66899d728bd6ebcd063f3eccd67964b9c9500e1d4f62d2ab87c7a61972a55d2f"
+  },
+  {
+    "id": 47,
+    "split": "dev",
+    "question": "What is the color of the fire hydrant?",
+    "choices": [
+      "yellow",
+      "white",
+      "red",
+      "black"
+    ],
+    "evidence": [
+      "the fire hydrant"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_10415.jpg",
+    "image_file": "47-sa_10415.jpg",
+    "sha256": "bae4c1f06bd1ff48f8bd24c210930852e2e31bceb3efa1c1b3f52bc9ceed3823"
+  },
+  {
+    "id": 3,
+    "split": "holdout",
+    "question": "What is the color of the woman's scarf?",
+    "choices": [
+      "white",
+      "red",
+      "yellow",
+      "green"
+    ],
+    "evidence": [
+      "the woman's scarf"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_40973.jpg",
+    "image_file": "3-sa_40973.jpg",
+    "sha256": "516b085b49994c2120d67449a816b2fd065b4dd1611c6b09ed0694f469eb1b20"
+  },
+  {
+    "id": 17,
+    "split": "holdout",
+    "question": "What is the color of the bicycle?",
+    "choices": [
+      "blue",
+      "white",
+      "silver",
+      "red"
+    ],
+    "evidence": [
+      "the bicycle"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_9230.jpg",
+    "image_file": "17-sa_9230.jpg",
+    "sha256": "3a3c3a39484f7b916651b2b549c2e8972693f0496176b6fc7228c63d41c4d157"
+  },
+  {
+    "id": 25,
+    "split": "holdout",
+    "question": "What is the color of the bicycle?",
+    "choices": [
+      "black",
+      "red",
+      "white",
+      "yellow"
+    ],
+    "evidence": [
+      "the bicycle"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_28073.jpg",
+    "image_file": "25-sa_28073.jpg",
+    "sha256": "bd1af53236961868516adcb0fbbc6e1eebd89f2dfdedcd3278f35e8f510ac471"
+  },
+  {
+    "id": 28,
+    "split": "holdout",
+    "question": "What is the color of the woman's jacket?",
+    "choices": [
+      "black",
+      "red",
+      "blue",
+      "orange"
+    ],
+    "evidence": [
+      "the woman's jacket"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_7018.jpg",
+    "image_file": "28-sa_7018.jpg",
+    "sha256": "44c5778c8836984a0d2061f739e633d3e086a12880872bc8bee36f4a36025df5"
+  },
+  {
+    "id": 34,
+    "split": "holdout",
+    "question": "What is the color of the helmet?",
+    "choices": [
+      "green",
+      "blue",
+      "red",
+      "white"
+    ],
+    "evidence": [
+      "the helmet"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_39678.jpg",
+    "image_file": "34-sa_39678.jpg",
+    "sha256": "775b9e431209d38ee87edba968098b1ff164f126a5229f4b66c1f0c13058dfbc"
+  },
+  {
+    "id": 39,
+    "split": "holdout",
+    "question": "What is the color of the bag?",
+    "choices": [
+      "white",
+      "black",
+      "purple",
+      "yellow"
+    ],
+    "evidence": [
+      "the bag"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_56573.jpg",
+    "image_file": "39-sa_56573.jpg",
+    "sha256": "7675f7e6ac60e233a9e0bde4c320bf15260e984544570e6da8049a9270299911"
+  },
+  {
+    "id": 54,
+    "split": "holdout",
+    "question": "What is the color of the scooter?",
+    "choices": [
+      "orange",
+      "green",
+      "black",
+      "blue"
+    ],
+    "evidence": [
+      "the scooter"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_35748.jpg",
+    "image_file": "54-sa_35748.jpg",
+    "sha256": "82e689ad10fafc8b118a8ab587ebcc2c9850a0f4a533576b638c200b1f4ff901"
+  },
+  {
+    "id": 59,
+    "split": "holdout",
+    "question": "What is the color of the cyclist's bag?",
+    "choices": [
+      "orange and black",
+      "white and red",
+      "red and blue",
+      "blue and gray"
+    ],
+    "evidence": [
+      "the cyclist's bag"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_38195.jpg",
+    "image_file": "59-sa_38195.jpg",
+    "sha256": "6ffcf6a1870310d425ed9da2562f53f2821987d93aa8d088680fd0944d88c198"
+  },
+  {
+    "id": 76,
+    "split": "holdout",
+    "question": "What is the color of the umbrella?",
+    "choices": [
+      "red",
+      "blue",
+      "black",
+      "purple"
+    ],
+    "evidence": [
+      "the umbrella"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_60786.jpg",
+    "image_file": "76-sa_60786.jpg",
+    "sha256": "f72f062d1d20fab8f6fbd2012fe8cbdfb7c4a567e035c1dfebd64f4c2938d6b5"
+  },
+  {
+    "id": 87,
+    "split": "holdout",
+    "question": "What is the color of the guard's glove?",
+    "choices": [
+      "black",
+      "white",
+      "blue",
+      "brown"
+    ],
+    "evidence": [
+      "the guard's glove"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_41908.jpg",
+    "image_file": "87-sa_41908.jpg",
+    "sha256": "b92da97e1ca952b7eb951a5c34af240f9b3d8eb577bf9eb71a0982fb79977c64"
+  },
+  {
+    "id": 89,
+    "split": "holdout",
+    "question": "What is the color of the electric rickshaw?",
+    "choices": [
+      "green",
+      "red",
+      "black",
+      "yellow"
+    ],
+    "evidence": [
+      "the electric rickshaw"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_55332.jpg",
+    "image_file": "89-sa_55332.jpg",
+    "sha256": "21b65392c99d7e7ae79752c6fae072b199dd681701a5c2f34d3d8ace429f29b3"
+  },
+  {
+    "id": 100,
+    "split": "holdout",
+    "question": "What is the color of the woman's handbag?",
+    "choices": [
+      "white",
+      "red",
+      "brown",
+      "black"
+    ],
+    "evidence": [
+      "the woman's handbag"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_38669.jpg",
+    "image_file": "100-sa_38669.jpg",
+    "sha256": "61e98ae88df3673bf7e77f2a0cdc4bc6d4c4e29326e7f9f4aea22d95b5cda100"
+  },
+  {
+    "id": 115,
+    "split": "holdout",
+    "question": "Is the telephone on the left or right side of the hand lamp?",
+    "choices": [
+      "right",
+      "left"
+    ],
+    "evidence": [
+      "the telephone",
+      "the hand lamp"
+    ],
+    "kind": "horizontal",
+    "source_path": "relative_position/sa_69962.jpg",
+    "image_file": "115-sa_69962.jpg",
+    "sha256": "1227289d1fea51078f0d0183058803bdcad16060d1de84a3e01a1da8ed390c08"
+  },
+  {
+    "id": 116,
+    "split": "holdout",
+    "question": "Is the red car on the left or right side of the police car?",
+    "choices": [
+      "left",
+      "right"
+    ],
+    "evidence": [
+      "the red car",
+      "the police car"
+    ],
+    "kind": "horizontal",
+    "source_path": "relative_position/sa_19421.jpg",
+    "image_file": "116-sa_19421.jpg",
+    "sha256": "50c3d32bb86f6b6b0d72130f5a75d3504a083aa0b877bed7e919671d53d85838"
+  },
+  {
+    "id": 126,
+    "split": "holdout",
+    "question": "Is the trash can on the left or right side of the baby carriage?",
+    "choices": [
+      "right",
+      "left"
+    ],
+    "evidence": [
+      "the trash can",
+      "the baby carriage"
+    ],
+    "kind": "horizontal",
+    "source_path": "relative_position/sa_61121.jpg",
+    "image_file": "126-sa_61121.jpg",
+    "sha256": "610bf00d3a90e018d4a2927f3354f68e5473d9f5e6e95f0279aa6f0b3ccb2888"
+  },
+  {
+    "id": 129,
+    "split": "holdout",
+    "question": "Is the cyclist on the left or right side of the woman's handbag?",
+    "choices": [
+      "right",
+      "left"
+    ],
+    "evidence": [
+      "the cyclist",
+      "the woman's handbag"
+    ],
+    "kind": "horizontal",
+    "source_path": "relative_position/sa_23098.jpg",
+    "image_file": "129-sa_23098.jpg",
+    "sha256": "920ee19619c00bf4d047508abda10fc3473e77dcb965c5ba2f9fe956f08912be"
+  },
+  {
+    "id": 134,
+    "split": "holdout",
+    "question": "Is the trash can on the left or right side of the black chair?",
+    "choices": [
+      "right",
+      "left"
+    ],
+    "evidence": [
+      "the trash can",
+      "the black chair"
+    ],
+    "kind": "horizontal",
+    "source_path": "relative_position/sa_5156.jpg",
+    "image_file": "134-sa_5156.jpg",
+    "sha256": "fa3c7bfca90dafb81e9b4fc64bfa798bc49afa60f1d0dd8144491f017f25ed1e"
+  },
+  {
+    "id": 135,
+    "split": "holdout",
+    "question": "Is the person with white trousers on the left or right side of the person in blue?",
+    "choices": [
+      "right",
+      "left"
+    ],
+    "evidence": [
+      "the person with white trousers",
+      "the person in blue"
+    ],
+    "kind": "horizontal",
+    "source_path": "relative_position/sa_69634.jpg",
+    "image_file": "135-sa_69634.jpg",
+    "sha256": "28a5612eec49012d7cc88f936f36be8ee6dfc640b398f036f1ea6ad757432abb"
+  },
+  {
+    "id": 138,
+    "split": "holdout",
+    "question": "Is the dog on the left or right side of the bicycle?",
+    "choices": [
+      "right",
+      "left"
+    ],
+    "evidence": [
+      "the dog",
+      "the bicycle"
+    ],
+    "kind": "horizontal",
+    "source_path": "relative_position/sa_3796.jpg",
+    "image_file": "138-sa_3796.jpg",
+    "sha256": "654a632d8050709a04d491923c4b28d920f547ed3a21a9241a2ddaaf198b8db0"
+  },
+  {
+    "id": 141,
+    "split": "holdout",
+    "question": "Is the green statue on the left or right side of the white statue?",
+    "choices": [
+      "left",
+      "right"
+    ],
+    "evidence": [
+      "the green statue",
+      "the white statue"
+    ],
+    "kind": "horizontal",
+    "source_path": "relative_position/sa_64554.jpg",
+    "image_file": "141-sa_64554.jpg",
+    "sha256": "b20cc8c964d1793a741b34198b7fc40cb768f81b6db98ee39a7cd3ae0cec819e"
+  },
+  {
+    "id": 154,
+    "split": "holdout",
+    "question": "Is the pillar box on the left or right side of the telephone booth?",
+    "choices": [
+      "right",
+      "left"
+    ],
+    "evidence": [
+      "the pillar box",
+      "the telephone booth"
+    ],
+    "kind": "horizontal",
+    "source_path": "relative_position/sa_62783.jpg",
+    "image_file": "154-sa_62783.jpg",
+    "sha256": "c0e79858b9cbb8f2108d0234cd5bf44389c75cd219546d79e4ab8f8b9ee729b2"
+  },
+  {
+    "id": 168,
+    "split": "holdout",
+    "question": "Is the dog on the left or right side of the blue bicycle?",
+    "choices": [
+      "left",
+      "right"
+    ],
+    "evidence": [
+      "the dog",
+      "the blue bicycle"
+    ],
+    "kind": "horizontal",
+    "source_path": "relative_position/sa_69550.jpg",
+    "image_file": "168-sa_69550.jpg",
+    "sha256": "36879ad264a49dec27d06294f9a60aa94bf86cebcc0cc130aeb4e5c418e2d3cb"
+  },
+  {
+    "id": 175,
+    "split": "holdout",
+    "question": "Is the green surfboard on the left or right side of the purple umbrella?",
+    "choices": [
+      "right",
+      "left"
+    ],
+    "evidence": [
+      "the green surfboard",
+      "the purple umbrella"
+    ],
+    "kind": "horizontal",
+    "source_path": "relative_position/sa_29022.jpg",
+    "image_file": "175-sa_29022.jpg",
+    "sha256": "78678463d38a919623d3858a8f056bcbe890d51b58d322e4dc62defdf4d8dcf4"
+  },
+  {
+    "id": 178,
+    "split": "holdout",
+    "question": "Is the baby carriage on the left or right side of the cyclist?",
+    "choices": [
+      "left",
+      "right"
+    ],
+    "evidence": [
+      "the baby carriage",
+      "the cyclist"
+    ],
+    "kind": "horizontal",
+    "source_path": "relative_position/sa_64257.jpg",
+    "image_file": "178-sa_64257.jpg",
+    "sha256": "b1ed607f11f22db5e06098ef7ae02a99429ea4d7a687d6bf5b1c9f0ee65f656b"
+  },
+  {
+    "id": 5,
+    "split": "clip_screened",
+    "question": "What is the color of the cart?",
+    "choices": [
+      "red",
+      "white",
+      "black",
+      "green"
+    ],
+    "evidence": [
+      "the cart"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_3568.jpg",
+    "image_file": "5-sa_3568.jpg",
+    "sha256": "041cf461004964681a9e7b00494f9b20a6ba20a026d70fa208fe62d8bd9d3e4d"
+  },
+  {
+    "id": 7,
+    "split": "clip_screened",
+    "question": "What is the color of the Apple logo?",
+    "choices": [
+      "polychromatic",
+      "red",
+      "white",
+      "silver"
+    ],
+    "evidence": [
+      "the Apple logo"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_33492.jpg",
+    "image_file": "7-sa_33492.jpg",
+    "sha256": "9bd54c9b748e0ce5b0cfab907ff73f4bcc5163e5f5c07a00ca228c2b03c43700"
+  },
+  {
+    "id": 13,
+    "split": "clip_screened",
+    "question": "What is the color of the cart?",
+    "choices": [
+      "green",
+      "white",
+      "black",
+      "silver"
+    ],
+    "evidence": [
+      "the cart"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_50442.jpg",
+    "image_file": "13-sa_50442.jpg",
+    "sha256": "df3e6b30103b0d85bb7170a78ef4c1cee92b829ce7567c7aaffc05eb7cd8baa2"
+  },
+  {
+    "id": 16,
+    "split": "clip_screened",
+    "question": "What is the color of the little girl's shirt?",
+    "choices": [
+      "yellow",
+      "pink",
+      "white",
+      "black"
+    ],
+    "evidence": [
+      "the little girl's shirt"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_17.jpg",
+    "image_file": "16-sa_17.jpg",
+    "sha256": "847ba9aa5edd9f28c2d40d4a39c7a74bc9a4cb5918ec7627f1b70f46d5fe954a"
+  },
+  {
+    "id": 20,
+    "split": "clip_screened",
+    "question": "What is the color of the shovel?",
+    "choices": [
+      "yellow",
+      "red",
+      "blue",
+      "black"
+    ],
+    "evidence": [
+      "the shovel"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_65370.jpg",
+    "image_file": "20-sa_65370.jpg",
+    "sha256": "495e5fc1b20142d0f27b13f4f60c4828c5d201ecbb4497e5180b97253fd8e8db"
+  },
+  {
+    "id": 26,
+    "split": "clip_screened",
+    "question": "What is the color of the parachute?",
+    "choices": [
+      "blue",
+      "yellow",
+      "green",
+      "red"
+    ],
+    "evidence": [
+      "the parachute"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_5387.jpg",
+    "image_file": "26-sa_5387.jpg",
+    "sha256": "091c3563fe99da827a1af65ed665a5cd92db49e9523d9debc8aad43bfb84b9c6"
+  },
+  {
+    "id": 35,
+    "split": "clip_screened",
+    "question": "What is the color of the woman's bikini?",
+    "choices": [
+      "white",
+      "red",
+      "black",
+      "yellow"
+    ],
+    "evidence": [
+      "the woman's bikini"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_11528.jpg",
+    "image_file": "35-sa_11528.jpg",
+    "sha256": "7a7fe73b4b1aed8dfc42bfe7ef4d3a24cfdbaa1aa1dd84b7117b23db5fbf9d20"
+  },
+  {
+    "id": 42,
+    "split": "clip_screened",
+    "question": "What is the color of the van?",
+    "choices": [
+      "red",
+      "white",
+      "silver",
+      "black"
+    ],
+    "evidence": [
+      "the van"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_10204.jpg",
+    "image_file": "42-sa_10204.jpg",
+    "sha256": "9c48c4603abc698003455cbbcd7d55ee390e313f6bdbac114245b5b4985dd692"
+  },
+  {
+    "id": 48,
+    "split": "clip_screened",
+    "question": "What is the color of the seesaw?",
+    "choices": [
+      "white",
+      "red",
+      "black",
+      "yellow"
+    ],
+    "evidence": [
+      "the seesaw"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_79105.jpg",
+    "image_file": "48-sa_79105.jpg",
+    "sha256": "24e3395b46db153c59e5c373120012210eaa1348b956e97a109d42552f314ce7"
+  },
+  {
+    "id": 50,
+    "split": "clip_screened",
+    "question": "What is the color of the motorcycle helmet?",
+    "choices": [
+      "white",
+      "blue",
+      "red",
+      "black"
+    ],
+    "evidence": [
+      "the motorcycle helmet"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_80352.jpg",
+    "image_file": "50-sa_80352.jpg",
+    "sha256": "3797dd3109bba96724d6e1143c09f225f06faa1c30e7cde0f15bf47a4c06916b"
+  },
+  {
+    "id": 52,
+    "split": "clip_screened",
+    "question": "What is the color of the luggage?",
+    "choices": [
+      "red",
+      "yellow",
+      "green",
+      "black"
+    ],
+    "evidence": [
+      "the luggage"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_19483.jpg",
+    "image_file": "52-sa_19483.jpg",
+    "sha256": "7963d046c427dffbec10f8496713224e670a8500ebd2ff9445b0f53c6dbb6448"
+  },
+  {
+    "id": 53,
+    "split": "clip_screened",
+    "question": "What is the color of the trash can?",
+    "choices": [
+      "black",
+      "yellow",
+      "green",
+      "red"
+    ],
+    "evidence": [
+      "the trash can"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_7081.jpg",
+    "image_file": "53-sa_7081.jpg",
+    "sha256": "0f751f49cd0e7bacae26bc7aabd0d737e869e1bfac8061dc4f86d7ea7e726fc7"
+  },
+  {
+    "id": 61,
+    "split": "clip_screened",
+    "question": "What is the color of the dog?",
+    "choices": [
+      "white",
+      "brown",
+      "golden",
+      "black"
+    ],
+    "evidence": [
+      "the dog"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_717.jpg",
+    "image_file": "61-sa_717.jpg",
+    "sha256": "22f0696025998e56fa24ffca4ed30a4da8ad8402a95aef67377bfa5815a4fd35"
+  },
+  {
+    "id": 62,
+    "split": "clip_screened",
+    "question": "What is the color of the motorcycle?",
+    "choices": [
+      "orange",
+      "red",
+      "white",
+      "black"
+    ],
+    "evidence": [
+      "the motorcycle"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_66699.jpg",
+    "image_file": "62-sa_66699.jpg",
+    "sha256": "b4a4a836484cfa1f6c7cc56ca6f42b76f9bc92f32af2daa8aac50a1dff546261"
+  },
+  {
+    "id": 63,
+    "split": "clip_screened",
+    "question": "What is the color of the car?",
+    "choices": [
+      "blue",
+      "black",
+      "red",
+      "silver"
+    ],
+    "evidence": [
+      "the car"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_4020.jpg",
+    "image_file": "63-sa_4020.jpg",
+    "sha256": "8ea6c13f6ef913bd563a4c50ae60b168a9e7ca4c74f8e07384b39cad45fd51ea"
+  },
+  {
+    "id": 66,
+    "split": "clip_screened",
+    "question": "What is the color of the body of the bucket?",
+    "choices": [
+      "green",
+      "white",
+      "black",
+      "red"
+    ],
+    "evidence": [
+      "the body of the bucket"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_84131.jpg",
+    "image_file": "66-sa_84131.jpg",
+    "sha256": "5d500d4e76f84fc9537833469f9c3cbf4d72f8b61c6b7245792f8b340eaea2c2"
+  },
+  {
+    "id": 71,
+    "split": "clip_screened",
+    "question": "What is the color of the paraglider?",
+    "choices": [
+      "white",
+      "blue",
+      "pink",
+      "red"
+    ],
+    "evidence": [
+      "the paraglider"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_10701.jpg",
+    "image_file": "71-sa_10701.jpg",
+    "sha256": "3982576f32813d6a0a5351ef6cdbcbeed0a4d68196ce4e742ae1680d1bde47c8"
+  },
+  {
+    "id": 73,
+    "split": "clip_screened",
+    "question": "What is the color of the cleaning cloth?",
+    "choices": [
+      "blue",
+      "red",
+      "white",
+      "green"
+    ],
+    "evidence": [
+      "the cleaning cloth"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_7347.jpg",
+    "image_file": "73-sa_7347.jpg",
+    "sha256": "82c745aeddb8b0b5a66259ac4e63a6f415dfa5eb0031409611a323b196063757"
+  },
+  {
+    "id": 80,
+    "split": "clip_screened",
+    "question": "What is the color of the flute?",
+    "choices": [
+      "black",
+      "white",
+      "yellow",
+      "silver"
+    ],
+    "evidence": [
+      "the flute"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_55722.jpg",
+    "image_file": "80-sa_55722.jpg",
+    "sha256": "3961e519b441d898184332d944176a60a5581f092d5190fa21a80307033de6bd"
+  },
+  {
+    "id": 84,
+    "split": "clip_screened",
+    "question": "What is the color of the straw?",
+    "choices": [
+      "black",
+      "red",
+      "pink",
+      "white"
+    ],
+    "evidence": [
+      "the straw"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_68625.jpg",
+    "image_file": "84-sa_68625.jpg",
+    "sha256": "9c7b7684c5d697679a8d8c884d0cb99863ef032407fa78e68384d6b5214ea4a0"
+  },
+  {
+    "id": 85,
+    "split": "clip_screened",
+    "question": "What is the color of the bus?",
+    "choices": [
+      "blue",
+      "red",
+      "yellow",
+      "white"
+    ],
+    "evidence": [
+      "the bus"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_34040.jpg",
+    "image_file": "85-sa_34040.jpg",
+    "sha256": "5953e55ed420328a2a40f8ccd6930f80f2dd1ea82b83f2a0bc1c67aaa8acbca5"
+  },
+  {
+    "id": 90,
+    "split": "clip_screened",
+    "question": "What is the color of the truck?",
+    "choices": [
+      "white",
+      "black",
+      "yellow",
+      "silver"
+    ],
+    "evidence": [
+      "the truck"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_17108.jpg",
+    "image_file": "90-sa_17108.jpg",
+    "sha256": "951fc7b4a6b8f2c1caffb216d1d33afe0eec824c867ba35e9234151f0938b119"
+  },
+  {
+    "id": 94,
+    "split": "clip_screened",
+    "question": "What is the color of the backpack?",
+    "choices": [
+      "red",
+      "black",
+      "white",
+      "yellow"
+    ],
+    "evidence": [
+      "the backpack"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_9877.jpg",
+    "image_file": "94-sa_9877.jpg",
+    "sha256": "6a2395e0df954a06dc8ad79ac23e83df0c5dc7fd146ebaa42ef4c8f203d4f806"
+  },
+  {
+    "id": 102,
+    "split": "clip_screened",
+    "question": "What is the color of the mailbox?",
+    "choices": [
+      "red",
+      "white",
+      "black",
+      "yellow"
+    ],
+    "evidence": [
+      "the mailbox"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_86882.jpg",
+    "image_file": "102-sa_86882.jpg",
+    "sha256": "d9cdafae3804b8dc544390351fe66a3833972f1132d4fb3d4f5b7558c426a479"
+  },
+  {
+    "id": 103,
+    "split": "clip_screened",
+    "question": "What is the color of the lock?",
+    "choices": [
+      "yellow",
+      "silver",
+      "golden",
+      "red"
+    ],
+    "evidence": [
+      "the lock"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_70112.jpg",
+    "image_file": "103-sa_70112.jpg",
+    "sha256": "35f816a2393e5ba31fb50718495336adaee52e5f3bbffee2ac0e71e4531a65c0"
+  },
+  {
+    "id": 104,
+    "split": "clip_screened",
+    "question": "What is the color of the tent?",
+    "choices": [
+      "yellow",
+      "green",
+      "blue",
+      "white"
+    ],
+    "evidence": [
+      "the tent"
+    ],
+    "kind": "color",
+    "source_path": "direct_attributes/sa_7668.jpg",
+    "image_file": "104-sa_7668.jpg",
+    "sha256": "10eff9ab60a8af14972a6e666f7f1facf69a85532a1ffd15083450ca4f500b9c"
+  },
+  {
+    "id": 127,
+    "split": "clip_screened",
+    "question": "Is the seesaw on the left or right side of the red vehicle?",
+    "choices": [
+      "right",
+      "left"
+    ],
+    "evidence": [
+      "the seesaw",
+      "the red vehicle"
+    ],
+    "kind": "horizontal",
+    "source_path": "relative_position/sa_53509.jpg",
+    "image_file": "127-sa_53509.jpg",
+    "sha256": "69a87b03bb8b46583abb956676e6d26fef0d00e6ef351415f77a7d3c0671bb99"
+  },
+  {
+    "id": 133,
+    "split": "clip_screened",
+    "question": "Is the dog on the left or right side of the scooter?",
+    "choices": [
+      "right",
+      "left"
+    ],
+    "evidence": [
+      "the dog",
+      "the scooter"
+    ],
+    "kind": "horizontal",
+    "source_path": "relative_position/sa_3194.jpg",
+    "image_file": "133-sa_3194.jpg",
+    "sha256": "3d4f21c15443d1d21933cdd6a33a3080ffbdbebb9486e4e39321109eb1b5ec93"
+  },
+  {
+    "id": 140,
+    "split": "clip_screened",
+    "question": "Is the bucket on the left or right side of the plunger?",
+    "choices": [
+      "right",
+      "left"
+    ],
+    "evidence": [
+      "the bucket",
+      "the plunger"
+    ],
+    "kind": "horizontal",
+    "source_path": "relative_position/sa_56362.jpg",
+    "image_file": "140-sa_56362.jpg",
+    "sha256": "ebf3418eeb147ffa42dcc66615a08a45bb3a983034455599dbc1c5485531df42"
+  },
+  {
+    "id": 163,
+    "split": "clip_screened",
+    "question": "Is the kid with black shirt on the left or right side of the kid with blue shirt?",
+    "choices": [
+      "right",
+      "left"
+    ],
+    "evidence": [
+      "the kid with black shirt",
+      "the kid with blue shirt"
+    ],
+    "kind": "horizontal",
+    "source_path": "relative_position/sa_4953.jpg",
+    "image_file": "163-sa_4953.jpg",
+    "sha256": "dcbfafc1e4d7f40621f7531543e881bf2fce779d96b4e9546f566fabc8bd62f4"
+  },
+  {
+    "id": 171,
+    "split": "clip_screened",
+    "question": "Is the vehicle on the left or right side of the blue umbrella?",
+    "choices": [
+      "right",
+      "left"
+    ],
+    "evidence": [
+      "the vehicle",
+      "the blue umbrella"
+    ],
+    "kind": "horizontal",
+    "source_path": "relative_position/sa_40977.jpg",
+    "image_file": "171-sa_40977.jpg",
+    "sha256": "4933e8cdce2e5a82b882754dcacf8574a832017b23a0bf863be00a6ecb19e1f3"
+  },
+  {
+    "id": 180,
+    "split": "clip_screened",
+    "question": "Is the telephone booth on the left or right side of the yellow van?",
+    "choices": [
+      "right",
+      "left"
+    ],
+    "evidence": [
+      "the telephone booth",
+      "the yellow van"
+    ],
+    "kind": "horizontal",
+    "source_path": "relative_position/sa_34785.jpg",
+    "image_file": "180-sa_34785.jpg",
+    "sha256": "26560e898003ef04f807bd997744a1b15b2cfd1235b15069206808d6ce38932f"
+  }
+]

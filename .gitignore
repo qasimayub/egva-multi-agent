@@ -1,0 +1,37 @@
+# Local environments and caches
+.cache/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+
+# Downloaded models and checkpoints
+/.ollama/
+/models/
+/checkpoints/
+*.safetensors
+*.gguf
+*.ggml
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.tflite
+*.h5
+*.keras
+pytorch_model*.bin
+
+# Generated results and exports
+/results/
+*.log
+/*.zip
+/paper/*.pdf
+/paper/*.zip
+/paper/*.aux
+/paper/*.out
+/paper/*.toc
